@@ -41,7 +41,7 @@ export const siteConfig = {
   details: {
     rsvp: {
       deadline: "December 10, 2026",
-      coordinator: "Karis Events Management",
+      coordinator: "Judea Fernandez",
       phone: "​0922 888 8888",
     },
   },
@@ -61,7 +61,7 @@ export const siteConfig = {
     id: "BDO",
     src: "/QR/BDObew.png",
     label: "BDO",
-    accountNumber: "to be announced",
+    accountNumber: "JUNE **** ********9977",
     }
   },
   ceremony: {

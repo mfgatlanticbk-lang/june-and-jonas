@@ -176,7 +176,7 @@ Now, as they prepare to say yes before God and the people they love most, Cather
   accommodation: {
     coordinator: {
       name: "Judea Fernandez",
-      phone: "0922 888 8888",
+      phone: "0955 560 88112",
     },
     hotels: [
       {

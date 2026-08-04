@@ -1003,13 +1003,35 @@ export function Details() {
                   </p>
                 </ReminderCard>
 
-                <ReminderCard title="Arrival">
+                <ReminderCard title="Arrival" variant="accent">
                   <p>
-                    To ensure everything runs smoothly, please arrive at least 30 minutes before the
-                    ceremony starts. The program will begin at {siteConfig.ceremony.time}, so we kindly
-                    ask everyone to arrive by {siteConfig.ceremony.guestsTime}. This will give you time
-                    to find your seat, take in the beautiful setup, and be fully present for our special
-                    moment.
+                    Our ceremony begins at{" "}
+                    <span
+                      className="font-semibold not-italic"
+                      style={{ color: detailText.heading }}
+                    >
+                      {siteConfig.ceremony.time}
+                    </span>
+                    , with the processionals starting at{" "}
+                    <span
+                      className="font-semibold not-italic"
+                      style={{ color: detailText.heading }}
+                    >
+                      {siteConfig.ceremony.processionalsTime ??
+                        siteConfig.ceremony.entourageTime ??
+                        "3:30 PM"}
+                    </span>
+                    . To make sure you&apos;re comfortably seated and present for every special
+                    moment—including the bridal party&apos;s entrance—we encourage all guests to arrive
+                    by{" "}
+                    <span
+                      className="font-semibold not-italic"
+                      style={{ color: detailText.heading }}
+                    >
+                      {siteConfig.ceremony.guestsTime ?? "3:00 PM"}
+                    </span>
+                    . Arriving a little early means no rush, and plenty of time to take in the beauty
+                    of the church before we say &ldquo;I do.&rdquo;
                   </p>
                 </ReminderCard>
               </div>

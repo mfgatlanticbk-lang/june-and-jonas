@@ -26,7 +26,7 @@ export const siteConfig = {
   },
   wedding: {
     date: "December 26, 2026",
-    time: "3:00 PM",
+    time: "4:00 PM",
     venue: "San Agustin Church, Intramuros",
     tagline: "are getting married!!!!!",
     theme: "Our wedding palette is inspired by timeless elegance and warmth.Motif Colors: Champagne Gold, Soft Beige, Warm Soft Brown",
@@ -52,21 +52,15 @@ export const siteConfig = {
   },
   giftRegistry: {
     QR_1:{
-    id: "BDO",
-    src: "/QR/pleaseProvideQR.png",
-    label: "BDO",
-    accountNumber: "to be announced",
+    id: "Gcash",
+    src: "/QR/BDO.png",
+    label: "Gcash",
+    accountNumber: "0949 180 ****",
     },
     QR_2:{
-    id: "Venmo",
-    src: "/QR/pleaseProvideQR.png",
-    label: "Venmo",
-    accountNumber: "to be announced",
-    },
-    QR_3:{
-    id: "Gcash",
-    src: "/QR/pleaseProvideQR.png",
-    label: "Gcash",
+    id: "BDO",
+    src: "/QR/BDObew.png",
+    label: "BDO",
     accountNumber: "to be announced",
     }
   },
@@ -76,9 +70,10 @@ export const siteConfig = {
     map: "https://maps.app.goo.gl/pisCCRQ4ZGkHrc4e7",
     date: "December 26, 2026",
     day: "Saturday",
-    time: "3:00 PM",
-    entourageTime: "2:00 PM",
-    guestsTime: "2:30 PM",
+    time: "4:00 PM",
+    processionalsTime: "3:30 PM",
+    entourageTime: "3:30 PM",
+    guestsTime: "3:00 PM",
     image: ["/Details/Ceremony.webp", "/Details/Ceremony2.webp"],
   },
   reception: {

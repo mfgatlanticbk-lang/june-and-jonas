@@ -64,6 +64,100 @@ interface FAQItem {
   answer: string | ReactNode
 }
 
+interface TimelineEntry {
+  time: string
+  event: string
+  highlight?: boolean
+}
+
+const weddingDayTimeline: TimelineEntry[] = [
+  { time: "10–15 minutes", event: "Travel time from preparation venue to church" },
+  { time: "3:00 PM", event: "Entourage assembly at the church" },
+  { time: "3:30 PM", event: "Entourage line up / giving instructions" },
+  { time: "3:45 PM", event: "Processional" },
+  { time: "4:00 PM", event: "Ceremony proper", highlight: true },
+  { time: "5:00 PM", event: "End of ceremony / altar pictorial" },
+  { time: "5:15 PM", event: "Recessional" },
+  { time: "5:30 PM", event: "Postnup" },
+  { time: "10–15 minutes", event: "Travel time from church to reception venue" },
+  { time: "5:45 PM", event: "Empty ballroom shoot", highlight: true },
+  { time: "6:00 PM", event: "Retouch (reception look)" },
+  { time: "6:20 PM", event: "Start of program proper", highlight: true },
+  { time: "7:10 PM", event: "Target dinner time" },
+  { time: "8:00 PM", event: "2nd part of the program" },
+  { time: "8:30 PM", event: "SDE playing" },
+  { time: "8:45 PM", event: "Couple's thank you message" },
+  { time: "9:00 PM", event: "End of the program / turn over / after party" },
+]
+
+function WeddingDayTimelineTable() {
+  return (
+    <div className="mt-3 overflow-x-auto rounded-lg border sm:rounded-xl" style={{
+      borderColor: "color-mix(in srgb, var(--color-motif-deep) 12%, transparent)",
+    }}>
+      <table className="w-full min-w-[280px] border-collapse text-left">
+        <thead>
+          <tr
+            style={{
+              backgroundColor: "color-mix(in srgb, var(--color-welcome-bg-soft) 90%, var(--color-motif-cream))",
+              borderBottom: "1px solid color-mix(in srgb, var(--color-motif-deep) 12%, transparent)",
+            }}
+          >
+            <th
+              scope="col"
+              className={`${cinzel.className} px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] sm:px-4 sm:py-3 sm:text-xs`}
+              style={{ color: palette.label, width: "38%" }}
+            >
+              Time
+            </th>
+            <th
+              scope="col"
+              className={`${cinzel.className} px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] sm:px-4 sm:py-3 sm:text-xs`}
+              style={{ color: palette.label }}
+            >
+              Event
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {weddingDayTimeline.map((entry, index) => (
+            <tr
+              key={`${entry.time}-${index}`}
+              className="transition-colors"
+              style={{
+                backgroundColor: entry.highlight
+                  ? "color-mix(in srgb, var(--color-welcome-green) 10%, var(--color-welcome-bg-soft))"
+                  : index % 2 === 0
+                    ? "var(--color-welcome-bg-soft)"
+                    : "var(--color-welcome-bg)",
+                borderBottom:
+                  index < weddingDayTimeline.length - 1
+                    ? "1px solid color-mix(in srgb, var(--color-motif-deep) 8%, transparent)"
+                    : undefined,
+              }}
+            >
+              <td
+                className={`${cinzel.className} px-3 py-2.5 text-[11px] font-semibold leading-snug tracking-wide sm:px-4 sm:py-3 sm:text-xs md:text-sm`}
+                style={{ color: entry.highlight ? palette.accent : palette.heading }}
+              >
+                {entry.time}
+              </td>
+              <td
+                className={`font-goudy-italic px-3 py-2.5 text-[11px] leading-relaxed sm:px-4 sm:py-3 sm:text-xs md:text-sm ${
+                  entry.highlight ? "font-semibold not-italic" : ""
+                }`}
+                style={{ color: entry.highlight ? palette.heading : palette.body }}
+              >
+                {entry.highlight ? entry.event.toUpperCase() : entry.event}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function OrnamentalDivider() {
   return (
     <div className="flex items-center justify-center gap-1.5">
@@ -120,7 +214,9 @@ function FaqTitle() {
 }
 
 function getFaqItems(siteConfig: SiteConfig): FAQItem[] {
-  const guestArrival = siteConfig.ceremony.guestsTime ?? "30–45 minutes before the ceremony"
+  const guestArrival = siteConfig.ceremony.guestsTime ?? "3:00 PM"
+  const processionalsTime =
+    siteConfig.ceremony.processionalsTime ?? siteConfig.ceremony.entourageTime ?? "3:30 PM"
   const dressTheme = siteConfig.dressCode.theme
 
   return [
@@ -130,7 +226,20 @@ function getFaqItems(siteConfig: SiteConfig): FAQItem[] {
     },
     {
       question: "What time should I arrive for the ceremony?",
-      answer: `Our ceremony will begin promptly at ${siteConfig.ceremony.time}. We kindly ask guests to arrive by ${guestArrival} to allow enough time for parking, walking to the ceremony area, and finding your seats so we can begin on time.`,
+      answer: `The processionals begin at ${processionalsTime}, and our ceremony starts promptly at ${siteConfig.ceremony.time}. We kindly ask all guests to arrive by ${guestArrival}—this gives you time to find parking, walk to the church, and settle into your seat before the bridal party makes its entrance. We want everyone present and comfortable as we begin this special moment together.`,
+    },
+    {
+      question: "What is the wedding day schedule?",
+      answer: (
+        <>
+          <p className="mb-1">
+            Here is an overview of our wedding day timeline—from the ceremony at the church through
+            the reception program. Times may shift slightly on the day, but this should give you a
+            good sense of what to expect.
+          </p>
+          <WeddingDayTimelineTable />
+        </>
+      ),
     },
     {
       question: "Where will the ceremony and reception take place?",

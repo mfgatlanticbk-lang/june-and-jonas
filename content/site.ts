@@ -83,7 +83,7 @@ export const siteConfig = {
     date: "December 26, 2026",
     day: "Saturday",
     time: "6:00 PM",
-    image: ["/Details/reception.webp", "/Details/reception4.png","/Details/reception3.png"],
+    image: ["/Details/reception.webp", "/Details/reception4.webp","/Details/reception3.webp"],
   },
   dressCode: {
     theme: "STRICTLY FORMAL",

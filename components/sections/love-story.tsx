@@ -130,7 +130,7 @@ export function LoveStory() {
   text={
     <>
       <p className="mb-4">
-      It started with a glance in her direction. June and Jonas both happened to be working in the same hospital, at opposite ends of a corridor on the second floor. Nakita lang, pero hindi alam kung napansin. But there already seemed to be something there — or at least the promise of something.
+      It all started with a glance in her direction. June and Jonas both happened to be working in the same hospital, at opposite ends of a corridor on the second floor. Nakita lang, pero hindi alam kung napansin. But there already seemed to be something there — or at least the promise of something.
       </p>
     </>
   }

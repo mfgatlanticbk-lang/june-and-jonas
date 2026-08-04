@@ -294,7 +294,7 @@ function getFaqItems(siteConfig: SiteConfig): FAQItem[] {
           Please respond by {siteConfig.details.rsvp.deadline.replace(/\.\s*$/, "")}.
           {"\n\n"}
           If you have questions, please contact our coordinator {siteConfig.details.rsvp.coordinator} at{" "}
-          0955 560 88112.
+          00955 6088 112.
         </>
       ),
     },

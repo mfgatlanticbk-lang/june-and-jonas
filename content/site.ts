@@ -42,7 +42,7 @@ export const siteConfig = {
     rsvp: {
       deadline: "December 10, 2026",
       coordinator: "Judea Fernandez",
-      phone: "​0955 560 88112",
+      phone: "0955 6088 112",
     },
   },
   contact: {
@@ -176,7 +176,7 @@ Now, as they prepare to say yes before God and the people they love most, Cather
   accommodation: {
     coordinator: {
       name: "Judea Fernandez",
-      phone: "0955 560 88112",
+      phone: "0955 6088 112",
     },
     hotels: [
       {

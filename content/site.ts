@@ -42,7 +42,7 @@ export const siteConfig = {
     rsvp: {
       deadline: "December 10, 2026",
       coordinator: "Judea Fernandez",
-      phone: "​0922 888 8888",
+      phone: "​0955 560 88112",
     },
   },
   contact: {

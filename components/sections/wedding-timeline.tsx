@@ -174,7 +174,7 @@ function buildTimelineEvents(siteConfig: SiteConfig): TimelineEvent[] {
     },
      {
       time: "9:00 PM",
-       title: "End of Program",
+       title: "After Party",
      location: siteConfig.reception.location,
      icon: DanceIcon,
      imageSrc: "/weddingtimeline/SendOff.png",

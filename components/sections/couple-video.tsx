@@ -113,8 +113,8 @@ export function CoupleVideo() {
   const playerRef = useRef<any>(null)
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const { pauseMusic, resumeMusic } = useAudio()
-  //https://youtu.be/ccYrtVkITsE
-  const videoId = "ccYrtVkITsE"
+  //https://youtu.be/8fO2Kyga8Yg
+  const videoId = "8fO2Kyga8Yg"
 
   useEffect(() => {
     if (!window.YT) {
@@ -215,19 +215,19 @@ export function CoupleVideo() {
       >
         <div className="pointer-events-none absolute left-0 top-0 z-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/decoration/top-left-decos.png"
+          {/* <img
+            src="/decoration/left-top-deco.png"
             alt=""
             className={CORNER_DECO_CLASS}
-          />
+          /> */}
         </div>
         <div className="pointer-events-none absolute right-0 top-0 z-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/decoration/top-right-decos.png"
+          {/* <img
+            src="/decoration/right-top-deco.png"
             alt=""
             className="block h-auto w-auto max-w-[220px] sm:max-w-[160px] md:max-w-[220px] lg:max-w-[260px]"
-          />
+          /> */}
         </div>
         <div className="pointer-events-none absolute bottom-0 left-0 z-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -299,7 +299,7 @@ export function CoupleVideo() {
                       onClick={handleThumbnailClick}
                     >
                       <Image
-                        src="/desktop-background/couples (28).webp"
+                        src="/desktop-background/couple (5).webp"
                         alt="Video thumbnail"
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

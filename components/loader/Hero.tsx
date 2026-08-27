@@ -26,7 +26,7 @@ const POLAROID_PHOTOS = [
   { src: '/envelope/back2.png', side: 'right' as const },
 ];
 
-const COUPLE_NAME_IMAGE = '/decoration/couple (2).png';
+const COUPLE_NAME_IMAGE = '/decoration/couple-new (2).png';
 
 const CORNER_DECO_CLASS =
   'block h-auto w-auto max-w-[100px] sm:max-w-[140px] md:max-w-[180px] opacity-75';
@@ -88,7 +88,7 @@ export const Hero: React.FC<HeroProps> = ({
   const [liftedPhoto, setLiftedPhoto] = useState<PhotoSide | null>(null);
   const [isExiting, setIsExiting] = useState(false);
 
-  const coupleNames = `${siteConfig.couple.groomNickname} & ${siteConfig.couple.brideNickname}`;
+  const coupleNames = `${siteConfig.couple.brideNickname} & ${siteConfig.couple.groomNickname}`;
 
   const letterDateNumeric = useMemo(() => {
     const parsed = parseWeddingDate(siteConfig.ceremony.date ?? siteConfig.wedding.date);

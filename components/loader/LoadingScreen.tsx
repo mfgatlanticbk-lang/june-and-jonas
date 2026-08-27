@@ -29,7 +29,7 @@ const entryEase = [0.22, 1, 0.36, 1] as const;
 const rollerEase = [0.16, 1, 0.3, 1] as const;
 const ROLLER_TRANSITION_MS = 680;
 const STATUS_LINE_HEIGHT_REM = 2.85;
-const COUPLE_NAME_IMAGE = '/decoration/couple (1).png';
+const COUPLE_NAME_IMAGE = '/decoration/couple-new (1).png';
 const COUPLE_NAME_ASPECT = 1417 / 242;
 
 const CORNER_DECO_CLASS =

@@ -6,10 +6,10 @@ import {
 export const siteConfig = {
   couple: {
     bride: "Mary June Fazon", //Noenyl Bryle M. Gonzaga
-    brideNickname: "June", //Ltryl
+    brideNickname: "MJ", //Ltryl
     groom: "Jonas Don Castelo", //Ltryl B. Benitez
     groomNickname: "Jonas",
-    monogram:"/monogram/newMonogram.png" ,//Ltryl
+    monogram:"/monogram/themonogram.png" ,//Ltryl
     backgroundMusic:"/background_music/Pasilyo (Wedding Version) by SunKissed Lola (Cover) - David La Sol.mp3"
   },
   googleAPI:{

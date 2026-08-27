@@ -3,7 +3,6 @@
 import React from "react"
 import { useState, useEffect, useMemo, useRef } from "react"
 import localFont from "next/font/local"
-import { entourage as staticEntourage, principalSponsors as staticSponsors } from "@/content/site"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { layeredSectionTitleSize, sectionType } from "@/lib/section-typography"
 import { Cinzel } from "next/font/google"
@@ -176,42 +175,6 @@ const ct = {
   bodyLg: sectionType.subheader,
 } as const
 
-function mapStaticEntourage(): EntourageMember[] {
-  const roleToCategory: Record<string, string> = {
-    "Best Man": "Best Man",
-    "Matron of Honor": "Matron of Honor",
-    "Maid of Honor": "Maid of Honor",
-    "Bridesmaid": "Bridesmaids",
-    "Groomsman": "Groomsmen",
-    "Father": "Parents of the Bride",
-    "Mother": "Parents of the Bride",
-    "Brother": "Parents of the Groom",
-    "Flower Girl": "Flower Girls",
-    "Little Bride": "Little Bride",
-    "Little Groom": "Little Groom",
-    "Ring Bearer": "Ring Bearer",
-    "Coin Bearer": "Coin Bearer",
-    "Bible Bearer": "Bible Bearer",
-  }
-  return staticEntourage.map(({ role, name, group }) => {
-    let category = roleToCategory[role] ?? (role.endsWith("s") ? role : role + "s")
-    if (group === "kate-family") category = "Parents of the Bride"
-    if (group === "christian-family") category = "Parents of the Groom"
-    if (group === "candle") category = "Candle Sponsors"
-    if (group === "cord") category = "Cord Sponsors"
-    return { name, roleTitle: role, roleCategory: category, email: "" }
-  })
-}
-
-function mapStaticSponsors(): PrincipalSponsor[] {
-  return staticSponsors
-    .filter((s) => s.name || s.spouse)
-    .map(({ name, spouse }) => ({
-      malePrincipalSponsor: name || "",
-      femalePrincipalSponsor: spouse || "",
-    }))
-}
-
 const ROLE_CATEGORY_ORDER = [
   "OFFICIATING MINISTER",
   "The Couple",
@@ -281,15 +244,14 @@ export function Entourage() {
       const response = await fetch("/api/entourage", { cache: "no-store" })
       if (!response.ok) throw new Error("Failed to fetch entourage")
       const data: unknown = await response.json()
-      const list =
-        Array.isArray(data) && data.length > 0
-          ? data.map((row) => entourageMemberFromApi(row as Record<string, unknown>))
-          : mapStaticEntourage()
+      const list = Array.isArray(data)
+        ? data.map((row) => entourageMemberFromApi(row as Record<string, unknown>))
+        : []
       setEntourage(list)
     } catch (err: unknown) {
       console.error("Failed to load entourage:", err)
-      setEntourage(mapStaticEntourage())
-      setError(null)
+      setEntourage([])
+      setError("Failed to load entourage")
     } finally {
       setIsLoading(false)
     }
@@ -300,14 +262,15 @@ export function Entourage() {
       const res = await fetch("/api/principal-sponsor", { cache: "no-store" })
       if (!res.ok) throw new Error("Failed to load principal sponsors")
       const data: unknown = await res.json()
-      const list =
-        Array.isArray(data) && data.length > 0
-          ? data.map((row) => principalSponsorFromApi(row as Record<string, unknown>)).filter((s) => s.malePrincipalSponsor || s.femalePrincipalSponsor)
-          : mapStaticSponsors()
+      const list = Array.isArray(data)
+        ? data
+            .map((row) => principalSponsorFromApi(row as Record<string, unknown>))
+            .filter((s) => s.malePrincipalSponsor || s.femalePrincipalSponsor)
+        : []
       setSponsors(list)
     } catch (e: unknown) {
       console.error("Failed to load sponsors:", e)
-      setSponsors(mapStaticSponsors())
+      setSponsors([])
     }
   }
 

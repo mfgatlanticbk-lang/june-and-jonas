@@ -352,31 +352,42 @@ function AttirePaletteNote({
   paletteNote: string
   closing: string
 }) {
+  const note = paletteNote.trim()
+  const thanks = closing.trim()
+
+  if (!note && !thanks) return null
+
   return (
     <div
       className="mx-auto max-w-3xl rounded-xl border px-5 py-5 text-center shadow-sm sm:rounded-2xl sm:px-7 sm:py-6"
       style={softPanelStyle}
     >
-      <p
-        className={`font-goudy-italic ${ct.bodyLg} leading-relaxed`}
-        style={{ color: detailText.body }}
-      >
-        {paletteNote}
-      </p>
-      <div
-        className="mx-auto my-5 h-px w-16 sm:w-24"
-        style={{
-          background:
-            "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-motif-deep) 35%, transparent), transparent)",
-        }}
-        aria-hidden
-      />
-      <p
-        className={`font-goudy-italic ${ct.bodyLg} leading-relaxed`}
-        style={{ color: detailText.heading }}
-      >
-        {closing}
-      </p>
+      {note ? (
+        <p
+          className={`font-goudy-italic ${ct.bodyLg} leading-relaxed`}
+          style={{ color: detailText.body }}
+        >
+          {note}
+        </p>
+      ) : null}
+      {note && thanks ? (
+        <div
+          className="mx-auto my-5 h-px w-16 sm:w-24"
+          style={{
+            background:
+              "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-motif-deep) 35%, transparent), transparent)",
+          }}
+          aria-hidden
+        />
+      ) : null}
+      {thanks ? (
+        <p
+          className={`font-goudy-italic ${ct.bodyLg} leading-relaxed`}
+          style={{ color: detailText.heading }}
+        >
+          {thanks}
+        </p>
+      ) : null}
     </div>
   )
 }
@@ -913,8 +924,7 @@ export function Details() {
               label={siteConfig.dressCode.guests.label}
               description={siteConfig.dressCode.guests.description}
               image={siteConfig.dressCode.guests.image}
-              palette={siteConfig.dressCode.guests.palette}
-              alt="Guest formal attire color collage"
+              alt="Guest formal attire"
             />
           </div>
 
@@ -996,11 +1006,7 @@ export function Details() {
                 </ReminderCard>
 
                 <ReminderCard title="Strictly Formal" variant="accent">
-                  <p>
-                  Kindly follow our suggested color palette above. 
-                  To honor the wedding theme, please refrain from wearing white or black, 
-                  as these colors are reserved for the couple and the wedding party.
-                  </p>
+                  <p>Formal or Dress Appropriately</p>
                 </ReminderCard>
 
                 <ReminderCard title="Arrival" variant="accent">

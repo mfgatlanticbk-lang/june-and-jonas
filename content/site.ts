@@ -120,15 +120,13 @@ export const siteConfig = {
     guests: {
       title: "Guests",
       label: "Guests",
-      description: "Formal attire and formal dress.",
+      description: "Formal or Dress Appropriately",
       image: "/Details/guest.png",
-      palette: ["#D9B8F5", "#A37CD2", "#E6DDD2", "#E4C5B2", "#727E40"],
     },
-    paletteNote:
-      "To create a cohesive and elegant celebration, we kindly encourage our guests to follow the suggested color palette above. To allow our wedding party to be easily distinguished, we respectfully ask that guests refrain from wearing white or black, as these colors are reserved for the couple and the wedding party.",
+    paletteNote: "",
     closing:
       "Thank you for helping us bring our wedding vision to life. We can't wait to celebrate with you!",
-    note: "We kindly request our guests to dress in attire following our wedding palette.",
+    note: "Formal or Dress Appropriately",
   },
   narratives: {
     ourStory: `Once upon a signature…

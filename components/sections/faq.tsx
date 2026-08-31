@@ -336,7 +336,7 @@ function getFaqItems(siteConfig: SiteConfig): FAQItem[] {
     },
     {
       question: "What is the dress code?",
-      answer: `${dressTheme}. ${siteConfig.dressCode.note} You can find outfit inspiration and palette details in the Event Details section above.`,
+      answer: `${siteConfig.dressCode.note}. You can find more details in the Event Details section above.`,
     },
     {
       question: "Unplugged Ceremony",
